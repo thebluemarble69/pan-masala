@@ -1,0 +1,377 @@
+# The prefix for the plugin
+prefix: '&8[&eAuctionHouse&8]'
+# The primary language of the plugin
+language: en_us
+settings:
+  # How core listing mechanics should function for auction house.
+  usage mode: BIN_AND_AUCTION
+  clean up system:
+    # If true, auction house will only run the garbage deletion task, after set amount of seconds, otherwise if false, it will wait until the total garbage bin count, reaches/exceeds the specified value
+    timed mode: true
+    # If timed mode is false, whenever the garbage bin reaches this number, auction house will run the deletion task., You should adjust this number based on your server since some servers may have more or less items being claimed / marked for garbage clean up
+    max items: 30
+    # If timed mode is true, this value will be ran after x specified seconds, the lower this number the more frequent a new async task will be ran!
+    timed delay: 60
+  tax system:
+    # Should the listing fee be based on a percentage instead?
+    listing fee is percentage: false
+    # How much should it cost to list a new item?
+    listing fee: 0
+    # Should auction house tax the buyer instead of the seller?
+    charge sale tax to buyer: false
+    # Should auction house charge players to list an item?
+    charge listing fee: false
+    # Tax % that should be charged on items that are won through the auction
+    auction won sales tax: 10.0
+    # Tax % that should be charged on items that are bought immediately
+    buy now sales tax: 0
+    # Should auction house use it's tax system?
+    enabled: false
+  timers:
+    # How many ticks before the page updates all items (0 to disable)
+    main auction auto refresh: 20
+    # How many seconds should pass before the auction gui auto refreshes?
+    refresh guis every: 10
+    # How many ticks before the page updates all items (0 to disable)
+    sql pull rate: 12000
+    # How many seconds should pass before the plugin updates all the times on items?
+    update items every: 1
+  purchasing:
+    # Should the lister be allowed to bid on their own item (... but why)
+    allow owner to bid on own item: false
+    # Should the lister be allowed to buy their own item (... but why)
+    allow owner to buy own item: false
+  delays:
+    # How many milliseconds must pass before the user can click the refresh button again. (0 to disable)
+    main auction refresh: 3000
+    # How many milliseconds must pass between each expired item claim (0 to disable)
+    expired item claim: 100
+    # How many milliseconds must pass before the user can click the collect all button again (0 to disable)
+    expired collect all: 1
+    # If not set to -1 (disabled) how many seconds must a player wait to list another item after listing 1?
+    new listing: -1
+    # How many ticks should auction house wait before actually creating the item.
+    internal create delay: 2
+  mysql:
+    # The password of the database
+    password: password123
+    # The port of the MySQL Database
+    port: 3306
+    # The host URL/IP of the MySQL Database
+    host: database.com
+    # The name of the database
+    name: dbname
+    # Do not touch this if you don't know what your doing
+    params: ?useUnicode=yes&characterEncoding=UTF-8&useServerPrepStmts=false&rewriteBatchedStatements=true&useSSL=true
+    # Should Auction House use MySQL to store data?
+    enabled: false
+    # The username of the database
+    username: username
+  confirmation:
+    # Ask for confirmation before accepting current bid?
+    accept bid: false
+    # Ask for confirmation before buying an item?
+    buy item: false
+    # Ask for confirmation before canceling a listing?
+    cancel listing: false
+    # Ask for confirmation before listing an item?
+    listing: false
+    # Ask for confirmation before bidding on an item?
+    place bid: false
+  listing:
+    # If true, auction house will store the payments to be manually collected rather than automatically given to the player
+    store payments for manual collection: false
+    # If true, the usage of the manual payment collection will only be done if the user is offline
+    use stored payments for offline only: false
+    # Should the player who is placing a bid on an item have the money in their account to cover the cost?
+    bidder must have funds in account: false
+    listing priority:
+      # How many seconds should the priority last for each time they pay, By default users will be able to stack boosts
+      time per boost: 1800
+      # If true players can boost an item multiple times before it runs out. (ex. if they have a boost active they can extend by paying before it expires)
+      allow multiple boost: false
+      # If true, players will be able to pay to prioritize listings
+      enabled: true
+      # How much should it cost the player to boost their item each time
+      cost per boost: 1000
+  # If true players can list auctions that use the buyout feature
+  allow buyout on auctions: true
+  pricing:
+    # The maximum price a listing can be set at
+    maximum starting price: 1000000000
+    # The maximum price for a bin (non biddable) listing
+    maximum bin price: 1000000000
+    # The minimum price a listing can be set at
+    minimum starting price: 1
+    # The minimum price for a bin (non biddable) listing
+    minimum bin price: 1
+  formatting:
+    # The default date format to be used
+    date format: MMMM/dd/yyyy - hh:mm a
+    # The default combined date/time format to be used
+    datetime format: MMMM/dd/yyyy - hh:mm:ss a
+    # The default time format to be used
+    time format: hh:mm:ss a
+economy:
+  currency:
+    # When using default/vault currency, what symbol should be used.
+    vault symbol: $
+    # If true, players will be able to select which currency they want to use.
+    allow pick: false
+    # The default currency selection, PluginName/CurrencyName -> Ex. Vault/Vault or UltraEconomy/Gems etc
+    default selection: Vault/Vault
+    # If true, the space between the currency symbol and number will be removed
+    tight currency symbol: false
+    # Should numbers be abbreviated?. Example: 123,000 will become 123k 
+    abbreviate numbers: false
+    format:
+      # An ISO 3166 alpha-2 country code or a UN M.49 numeric-3 area code.
+      country: US
+      # An ISO 639 alpha-2 or alpha-3 language code.
+      language: en
+    # If true, the vault symbol will override the symbol provided by the country/language combination
+    vault symbol overrides: false
+    # A list of owning plugins & the currency to be blacklisted. Ex. UltraEconomy:Test
+    black listed:
+      - UltraEconomy:Test
+    # Should the specified vault symbol be hidden?
+    hide vault symbol: false
+    # If the number ends with 00, should it be stripped. EX 123.00 becomes 123
+    strip ending zeroes: true
+    # If false, number grouping will be disabled. Ex. 123,456.78 becomes 123456.78
+    use grouping: false
+command aliases:
+  # Command aliases for the main command
+  main:
+    - ah
+  subcommands:
+    # Command aliases for the request command
+    request:
+      - request
+    # Command aliases for the markchest command
+    markchest:
+      - markchest
+    # Command aliases for the toggle list info command
+    togglelistinfo:
+      - togglelistinfo
+    # Command aliases for the payments command
+    payments:
+      - payments
+    # Command aliases for the sell command
+    sell:
+      - sell
+    # Command aliases for the active command
+    active:
+      - active
+    # Command aliases for the admin command
+    admin:
+      - admin
+    # Command aliases for the transactions command
+    transactions:
+      - transactions
+    # Command aliases for the ban command
+    ban:
+      - ban
+    # Command aliases for the confirm command
+    confirm:
+      - confirm
+    # Command aliases for the filter command
+    filter:
+      - filter
+    # Command aliases for the search command
+    search:
+      - search
+    # Command aliases for the unban command
+    unban:
+      - unban
+    # Command aliases for the expired command
+    expired:
+      - expired
+    # Command aliases for the stats command
+    stats:
+      - stats
+    # Command aliases for the bids command
+    bids:
+      - bids
+    # Command aliases for the price limits command, formally min prices
+    price limit:
+      - pricelimit
+gui:
+  player selector:
+    background:
+      # The background item for this menu
+      item: BLACK_STAINED_GLASS_PANE
+  collection bin:
+    # How many rows should the gui have
+    rows: 6
+    # Additional Decoration Items, format is MATERIAL_NAME:slot so ex. DIAMOND:1
+    decoration:
+      - ''
+    # Slot numbers where collection items will be placed
+    fill slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+  main:
+    # How many rows should the gui have
+    rows: 6
+    # Additional Decoration Items, format is MATERIAL_NAME:slot so ex. DIAMOND:1
+    decoration:
+      - ''
+    items:
+      search:
+        # The material type/texture url for this item
+        item: DARK_OAK_SIGN
+        # What slot should this item be placed in?
+        slot: 52
+      collection bin:
+        # The material type/texture url for this item
+        item: ENDER_CHEST
+        # What slot should this item be placed in?
+        slot: 46
+      profile:
+        # What slot should this item be placed in?
+        slot: 53
+      refresh:
+        # The material type/texture url for this item
+        item: END_CRYSTAL
+        # What slot should this item be placed in?
+        slot: 49
+      active listings:
+        # The material type/texture url for this item
+        item: DIAMOND
+        # What slot should this item be placed in?
+        slot: 45
+    # Slot numbers where auction items will be placed
+    fill slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+  profile settings:
+    # How many rows should the gui have
+    rows: 6
+    # Additional Decoration Items, format is MATERIAL_NAME:slot so ex. DIAMOND:1
+    decoration:
+      - ''
+    items:
+      show listing info:
+        # The material type/texture url for this item
+        item off: RED_STAINED_GLASS_PANE
+        # What slot should this item be placed in?
+        slot: 12
+        # The material type/texture url for this item
+        item on: LIME_STAINED_GLASS_PANE
+      show alert on sale:
+        # The material type/texture url for this item
+        item off: RED_STAINED_GLASS_PANE
+        # What slot should this item be placed in?
+        slot: 16
+        # The material type/texture url for this item
+        item on: LIME_STAINED_GLASS_PANE
+      show alert on auction win:
+        # The material type/texture url for this item
+        item off: RED_STAINED_GLASS_PANE
+        # What slot should this item be placed in?
+        slot: 28
+        # The material type/texture url for this item
+        item on: LIME_STAINED_GLASS_PANE
+      language:
+        # The material type/texture url for this item
+        item: https://textures.minecraft.net/texture/fc1e73023352cbc77b896fe7ea242b43143e013bec5bf314d41e5f26548fb2d2
+        # What slot should this item be placed in?
+        slot: 10
+      show alert on outbid:
+        # The material type/texture url for this item
+        item off: RED_STAINED_GLASS_PANE
+        # What slot should this item be placed in?
+        slot: 14
+        # The material type/texture url for this item
+        item on: LIME_STAINED_GLASS_PANE
+  ban:
+    background:
+      # The background item for this menu
+      item: BLACK_STAINED_GLASS_PANE

@@ -1,0 +1,6 @@
+&5&lRules:
+&71&f. &cNo Biting&f.
+&72&f. &cNo Pooping&f.
+&73&f. &cNo Peeing&f.
+&74&f. &cNo Nuking&f.
+&aFuck Yourself&f.

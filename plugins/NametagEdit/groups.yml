@@ -1,0 +1,11 @@
+Groups:
+  VIP:
+    Permission: nte.vip
+    Prefix: '&a&lVIP &2'
+    Suffix: '&f'
+    SortPriority: 2
+  admin:
+    Permission: nte.admin
+    Prefix: '&bsexy &1'
+    Suffix: '&f'
+    SortPriority: 1

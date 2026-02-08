@@ -1,0 +1,38 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+muted: false
+jailed: false
+ip-address: 0:0:0:0:0:0:0:1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1766748595849
+  login: 1766747167185
+money: '2477984.9'
+last-account-name: wiwiwi69
+lastlocation:
+  world: 738c0106-5e03-4343-b99b-830d5cb193d2
+  world-name: world
+  x: -343.40093725892785
+  y: 96.0
+  z: -514.2267363402657
+  yaw: 2.7147216796875
+  pitch: 18.300045013427734
+logoutlocation:
+  world: 738c0106-5e03-4343-b99b-830d5cb193d2
+  world-name: world
+  x: -286.3011409151889
+  y: 80.0
+  z: -474.80863194973256
+  yaw: 86.14743041992188
+  pitch: -14.400153160095215
