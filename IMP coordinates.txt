@@ -1,6 +1,0 @@
-Nether{
-  Blaze Farm: 373 63 266,dimension=world_nether
-}
-Overworld{
-  end_portal: -1609 -9 -1348
-}
